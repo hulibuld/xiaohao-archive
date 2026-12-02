@@ -4,7 +4,9 @@
 
 这个仓库就是把它攒起来。逐条照录公告里的记录，做成一张能检索的全省地图：输入一个字就开始联想，点开一个县能看到它历年销了哪些点，每个数字都能点回原始公告。纯静态站点，没有后端，也不接任何数据库。
 
-在线版本：<https://xiaohao-archive-villadai5l5.qoder.zone/>
+在线版本（Qoder Sites）：<https://xiaohao-archive-villadai5l5.qoder.zone/>
+
+GitHub Pages 镜像：<https://hulibuld.github.io/xiaohao-archive/>
 
 ## 里面有什么
 
