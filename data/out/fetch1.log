@@ -1,0 +1,82 @@
+ERR TimeoutError: The read operation timed out https://zjjcmspublicnew.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/cms_files/jc
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms
+OK  tbl=6 len=  281  关于核销地质灾害隐患点的公告                         https://westlake.hangzhou.gov.cn/col/col1229288635/art/2026/art_fdb914
+OK  tbl=2 len= 1809  杭州市滨江区人民政府办公室关于印发滨江区地质灾害综合治理专项行动方案的通知  http://www.hhtz.gov.cn/art/2017/4/21/art_1229225928_1740933.html#1
+OK  tbl=1 len=  378  关于拟核销地质灾害隐患点的公告                        https://www.xiaoshan.gov.cn/art/2024/8/5/art_1229292698_4288822.html
+OK  tbl=6 len=  338  关于拟核销地质灾害隐患点公告                         https://www.linping.gov.cn/art/2024/9/11/art_1229594559_4298172.html
+ERR HTTPError: HTTP Error 404: Not Found https://ghzy.hangzhou.gov.cn/cms_files/jcms1/web3390/site/attach/0/c0160e547008407aa864b5d
+ERR HTTPError: HTTP Error 404: Not Found https://ghzy.hangzhou.gov.cn/cms_files/jcms1/web3390/site/attach/0/c0160e547008407aa864b5d
+OK  tbl=3 len=  497  隐患点核销公告                                https://www.qdh.gov.cn/col/col1229722487/art/2026/art_be7828656b3f4bb3
+OK  tbl=2 len=  259  建德市2025年地质灾害隐患点核销公告                    https://www.jiande.gov.cn/art/2025/12/30/art_1229726321_59134092.html
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms
+OK  tbl=0 len=  478  关于核销北仑区两处地质灾害隐患点的公告                    http://www.bl.gov.cn/col/col1229055347/art/2026/art_cae4e6afdd104edd92
+ERR IncompleteRead: IncompleteRead(125318 bytes read, 213349 more expected https://www.siming.gov.cn/zfxxgkzl/qrmzf/zfxxgkml/zcfg/qzfbwj/202406/P02024062131036948439
+ERR HTTPError: HTTP Error 404:  http://www.nbyz.gov.cn/art/2018/9/10/art_1229117038_1854080.html
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms
+OK  tbl=2 len=  957  关于宁波市奉化区地质灾害隐患点第二批核销的公告                http://www.fh.gov.cn/art/2018/1/24/art_1229107357_422247.html
+OK  tbl=0 len=  836  宁海县自然资源和规划局关于县政协十一届五次会议第170号提案的复函      http://www.ninghai.gov.cn/col/col1229820024/art/2026/art_23a5ecdc775d4
+OK  tbl=6 len=  546  关于余姚市梨洲街道陈洪村流水潭滑坡隐患点等2处地质灾害隐患点核销的公告    http://www.yy.gov.cn/col/col1229136657/art/2025/art_b230a789d4fe4ab780
+OK  tbl=1 len=  275  慈溪市人民政府关于慈溪市地质灾害隐患点核销的公告               http://www.cixi.gov.cn/art/2024/1/2/art_1229041795_4349417.html
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms
+ERR TimeoutError: The read operation timed out https://zrzyj.wenzhou.gov.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=
+OK  tbl=2 len= 1357  关于瓯海区3处地质灾害隐患点和15处风险防范区销号的公告           http://www.ouhai.gov.cn/col/col1229564332/art/2026/art_349d2c4ea7a14c9
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms
+OK  tbl=5 len=  217  关于2023年永嘉县地质灾害隐患点核销（第二期）的公告            http://www.yj.gov.cn/art/2023/12/22/art_1229248200_4211733.html
+OK  tbl=1 len=  488  关于核销平阳县2024年第一批地质灾害隐患点的公告              http://www.zjpy.gov.cn/art/2025/1/2/art_1229252500_4271985.html
+ERR TimeoutError: The read operation timed out https://zrzyj.wenzhou.gov.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=
+ERR TimeoutError: The read operation timed out http://www.wencheng.gov.cn/api-gateway/jpaas-web-server/front/document/file-download?fileU
+OK  tbl=5 len=  237  关于地质灾害隐患点销号(第十六批)的公告                   http://www.ruian.gov.cn/art/2020/12/18/art_1229181511_3759478.html
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms
+OK  tbl=2 len= 1666  2013地质灾害防治方案                           https://yynanhu.yueyang.gov.cn/29509/29530/content_676769.html
+OK  tbl=5 len=  378  关于2023年永嘉县地质灾害隐患点核销（第一期）的公告            https://www.yj.gov.cn/art/2023/11/27/art_1229248200_4206415.html
+ERR TimeoutError: The read operation timed out https://zjjcmspublicnew.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/cms_files/jc
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms
+ERR TimeoutError: The read operation timed out https://zjjcmspublicnew.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/cms_files/jc
+OK  tbl=3 len=  233  德清县人民政府关于核销地质灾害隐患点的公告                  https://www.deqing.gov.cn/col/col1229212609/art/2025/art_94c3a77445064
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublicnew.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/cms_files/fi
+OK  tbl=2 len=  306  关于越城区1处地质灾害风险防范区核减、 1处地质灾害隐患点核销的公告 （20 https://www.sxyc.gov.cn/art/2024/7/30/art_1229793696_4177903.html
+OK  tbl=2 len=  151  地质灾害和矿产利用                              http://www.kq.gov.cn/col/col1511589/index.html
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms
+OK  tbl=1 len=  376  新昌县人民政府关于核销地质灾害隐患点的公告                  http://www.zjxc.gov.cn/art/2024/12/2/art_1229785237_4200228.html
+OK  tbl=1 len=  373  关于诸暨市2处地质灾害隐患点核销的公告                    https://www.zhuji.gov.cn/art/2024/11/12/art_1229074782_59143951.html?x
+ERR HTTPError: HTTP Error 404:  http://www.szzj.gov.cn/art/2019/9/16/art_1621634_38091309.html
+OK  tbl=1 len=  346  关于核销地质灾害隐患点的公告                         http://www.wuch.gov.cn/art/2025/10/15/art_1229182543_4304431.html
+OK  tbl=1 len=  281  关于核销地质灾害隐患点的公告                         http://www.zjwy.gov.cn/col/col1229424849/art/2026/art_f0203e8e59b64e9a
+OK  tbl=1 len=  380  浦江县人民政府关于核销地质灾害隐患点的公告                  http://www.pj.gov.cn/col/col1229198875/art/2026/art_2c9920c93aa0418888
+OK  tbl=3 len=  383  磐安县人民政府关于核销地质灾害隐患点的公告                  https://www.panan.gov.cn/col/col1229432735/art/2025/art_165663b6355040
+OK  tbl=2 len=  802  关于兰溪市3处地质灾害隐患点核销的公告                    http://www.lanxi.gov.cn/art/2022/7/22/art_1229453863_3999005.html
+OK  tbl=2 len=  284  义乌市人民政府关于核销地质灾害隐患点公告（十三）               https://www.yw.gov.cn/art/2025/12/2/art_1229128145_4313954.html
+ERR TimeoutError: The read operation timed out https://www.dongyang.gov.cn/col/col1229162474/art/2025/art_a7eb1c5a0b47481bbcf326e2017b0e7
+ERR TimeoutError: The read operation timed out https://www.yk.gov.cn/art/2021/9/10/art_1229188281_1765125.html
+ERR TimeoutError: The read operation timed out https://zjjcmspublicnew.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/cms_files/jc
+ERR TimeoutError: The read operation timed out https://zjjcmspublicnew.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/cms_files/jc
+ERR TimeoutError: The read operation timed out https://zjjcmspublicnew.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/cms_files/jc
+OK  tbl=0 len=   83  地质灾害                                   http://www.dinghai.gov.cn/zsszrzyhghjdhfj/ygkz/dzzh/index.html
+OK  tbl=1 len=  377  关于核销地质灾害隐患点的公告                         https://www.putuo.gov.cn/col/col1229296107/art/2026/art_fdf9df3176c647
+OK  tbl=1 len=  244  2026年岱山县地质灾害隐患点核销公告（第一批）               http://www.daishan.gov.cn/col/col1229288133/art/2026/art_d61b89d65aab1
+OK  tbl=3 len=  346  关于嵊泗县地质灾害隐患点核销的公示                      https://www.shengsi.gov.cn/col/col1354788/art/2025/art_3cf1135e67ce492
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms
+OK  tbl=5 len=  361  2024年度黄岩区核销地质灾害隐患点公告（第一批）              http://www.zjhy.gov.cn/art/2024/6/24/art_1633717_59109424.html
+OK  tbl=4 len=  666  台州市路桥区人民政府关于核销2019年路桥区地质灾害隐患点的通告       http://www.luqiao.gov.cn/art/2021/9/22/art_1229557989_1656281.html
+OK  tbl=1 len=  494  2026年三门县地质灾害隐患点核销公告                    http://www.sanmen.gov.cn/col/col1229323782/art/2026/art_85785b6ab41a48
+OK  tbl=3 len=  365  天台县核销地质灾害隐患点公告                         https://www.zjtt.gov.cn/col/col1229811360/art/2026/art_c83a096716374e2
+ERR TimeoutError: The read operation timed out http://www.jj.gov.cn/api-gateway/jpaas-web-server/front/document/file-download?fileUrl=/cm
+OK  tbl=2 len=  590  关于温岭市2026年地质灾害隐患点核销的公告                 https://www.wl.gov.cn/col/col1229296604/art/2026/art_88d76f7e91fb46b88
+OK  tbl=3 len=  293  2025年度临海市核销地质灾害隐患点公告                   https://www.linhai.gov.cn/art/2025/12/25/art_1229396022_4086836.html
+OK  tbl=2 len=  350  2017年度椒江区地质灾害隐患点核销公告                   http://www.jj.gov.cn/art/2017/12/20/art_1313830_14437769.html
+ERR HTTPError: HTTP Error 404:  http://www.zjhy.gov.cn/art/2021/12/10/art_1633733_59036276.html
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms
+OK  tbl=3 len=  207  青田县人民政府关于核销地质灾害隐患点的公告                  http://www.qingtian.gov.cn/col/col1229432755/art/2025/art_201b2b3b71d5
+OK  tbl=1 len=  276  关于核销地质灾害隐患点的公告                         http://www.jinyun.gov.cn/col/col1229378571/art/2025/art_8abce44ea5a444
+OK  tbl=1 len=  594  遂昌县人民政府关于撤销遂昌县妙高街道官碧路23弄6号屋后滑坡等3处地质灾害危 https://www.suichang.gov.cn/col/col1229425524/art/2025/art_8c22a114435
+OK  tbl=2 len=  216  (〔2021〕第13号)松阳县人民政府 通 告                http://www.songyang.gov.cn/art/2021/12/31/art_1229426981_2387324.html
+ERR HTTPError: HTTP Error 404: Not Found https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms
+OK  tbl=3 len=  361  庆元县2024年第二批地质灾害隐患点核销公告                 http://www.zjqy.gov.cn/art/2024/12/6/art_1229750082_5425416.html
+OK  tbl=5 len=  234  景宁畲族自治县人民政府关于澄照乡三石村翁边自然村泥石流地质灾害隐患点的核销公 http://www.jingning.gov.cn/col/col1229438055/art/2025/art_649201ff72e2
+OK  tbl=0 len=  287  龙泉市2026年第一批地质灾害隐患点核销公告                 https://www.longquan.gov.cn/col/col1229426307/art/2026/art_c145cdd67e2
+=== ok=46 err=35 ===

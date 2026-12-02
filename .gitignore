@@ -1,0 +1,32 @@
+# ---- 操作系统 / 编辑器 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# ---- Python / Node ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+
+# ---- 备份 / 构建产物 / 下载缓存（可重新生成，不入库）----
+*.zip
+优化前备份_20261120/
+data/scripts/.cache_water/
+data/scripts/.cache_*/
+
+# ---- 大体积中间源素材（全分辨率图层、瓦片、旧截图，可由脚本重烘）----
+archive-source/tiles/
+archive-source/*.png
+archive-source/截图-口径修订前/
+
+# ---- 交接文档：只留本地，不上传 ----
+交接文档.md
+交接文档-*.md
+交接文档 *.md
+交接文档.txt
+交接文档*.bak
+HANDOFF.local.md

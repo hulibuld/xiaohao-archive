@@ -1,0 +1,692 @@
+<!DOCTYPE html PUBLIC "-">
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		
+		<link rel="stylesheet" href="/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/global_v2.0.0.css" />
+		<script src="/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/jquery.min.js"></script>
+		<link rel="stylesheet" href="/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/sy_index.css"><link />
+
+		<style>
+                .old-type .index .ariacol_1_1{
+	width:280px !important;
+}
+.old-type .index .ariacol_2_3{
+	width:1056px !important;
+	margin-right: 28px !important;
+}
+			.index {
+				width: 1100px;
+				background-color: #f2f2f2;
+				padding: 0 36px 36px 36px;
+			}
+
+			body,
+			html {
+				margin: 0
+			}
+
+			body {
+				background: #fff;
+			}
+
+			.sy_footer {
+				width: 1100px !important;
+				height: auto !important;
+			}
+
+			* {
+				box-sizing: border-box;
+				text-decoration: none;
+				outline: none;
+			}
+
+			tr,
+			td,
+			table {
+				padding: 0;
+				margin: 0;
+				border-spacing: 0px;
+			}
+
+			.clsPage {
+				text-align: center;
+				margin: 25px auto auto;
+				padding: 20px 0;
+				overflow: hidden;
+				font-weight: 700;
+				font-size: 14px;
+				font-family: Microsoft YaHei, simhei;
+			}
+
+			.clsPage a {
+				display: inline-block;
+				vertical-align: middle;
+				text-align: center;
+				height: 25px;
+				line-height: 25px;
+				padding: 0px 7px;
+				margin-right: 4px;
+				text-decoration: none;
+				background-color: #0465AE;
+				border: 1px solid #0465AE;
+				color: white;
+				overflow: hidden;
+			}
+
+			.clsPage a:hover {
+				background-color: #fff;
+				color: red;
+				border-color: #ffcccc;
+			}
+
+			.clsPage span {
+				display: inline-block;
+				vertical-align: middle;
+				text-align: center;
+				height: 25px;
+				line-height: 25px;
+				padding: 0px 7px;
+				margin-right: 4px;
+				background-color: #f7f7f7;
+				border: 1px solid #bdbdbd;
+				color: black;
+			}
+
+			.tab-list {
+				width: 238px;
+				font-size: 14px;
+			}
+
+			.tr {
+				width: 238px;
+				min-height: 70px;
+				background: #fff;
+				border: 1px solid #ddd;
+				cursor: pointer;
+				margin-bottom: 15px;
+			}
+
+			.tr>a {
+				font-size: 22px !important;
+				color: #0465AE;
+				display: inline-block;
+				width: 4em;
+				line-height: 23pt;
+				font-family: "微软雅黑";
+				display: inline-flex;
+				min-height: 70px;
+				align-items: center;
+			}
+
+			.active {}
+
+			.active,
+			.tr:hover {
+				background-color: #0465AE;
+				border: 1px solid #ddd;
+			}
+
+			.active>a,
+			.tr:hover>a {
+				color: #fff;
+			}
+
+			.trs-img {
+				display: inline-block;
+				float: left;
+				width: 46px;
+				height: 46px;
+				margin: 12px;
+				background: url(/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/2.png) no-repeat;
+				border: none;
+			}
+
+			.active>.trs-img,
+			.tr:hover>.trs-img {
+				background: url(/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/zwxxgk_bnt02b.png) no-repeat;
+			}
+
+			.tab-list>.tr:nth-child(1)>.trs-img {
+				background: url(/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/1.png) no-repeat;
+			}
+
+			.tab-list>.tr:nth-child(3)>.trs-img {
+				background: url(/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/3.png) no-repeat;
+			}
+
+			.tab-list>.tr:nth-child(4)>.trs-img {
+				background: url(/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/4.png) no-repeat;
+			}
+
+			.tab-list>.tr:nth-child(5)>.trs-img {
+				background: url(/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/5.png) no-repeat;
+			}
+
+			.tab-list>.tr:last-child {
+				margin-bottom: 0;
+			}
+
+			.tab-list>.active.tr:nth-child(1)>.trs-img,
+			.tab-list>.tr:hover:nth-child(1)>.trs-img {
+				background: url(/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/zwxxgk_bnt01b.png) no-repeat;
+			}
+
+			.tab-list>.active.tr:nth-child(3)>.trs-img,
+			.tab-list>.tr:hover:nth-child(3)>.trs-img {
+				background: url(/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/3b.png) no-repeat;
+			}
+
+			.tab-list>.active.tr:nth-child(4)>.trs-img,
+			.tab-list>.tr:hover:nth-child(4)>.trs-img {
+				background: url(/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/4b.png) no-repeat;
+			}
+
+			.tab-list>.active.tr:nth-child(5)>.trs-img,
+			.tab-list>.tr:hover:nth-child(5)>.trs-img {
+				background: url(/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/zwxxgk_bnt05b.png) no-repeat;
+			}
+
+			.tab-list>.tr:nth-child(7)>.trs-img {
+				background: url(/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/3.png) no-repeat;
+			}
+
+			.tab-list>.active.tr:nth-child(7)>.trs-img,
+			.tab-list>.tr:hover:nth-child(7)>.trs-img {
+				background: url(/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/3b.png) no-repeat;
+			}
+
+			.active>.td {
+				max-height: 12000px;
+				padding-top: 10px;
+			}
+
+			.td {
+				overflow: hidden;
+				background: #fff;
+				width: 100%;
+				max-height: 0;
+				transition: all .3s;
+			}
+
+			.row::-webkit-scrollbar,
+			.content::-webkit-scrollbar,
+			.td::-webkit-scrollbar {
+				width: 10px;
+			}
+
+			.row::-webkit-scrollbar-track,
+			.content::-webkit-scrollbar-track,
+			.td::-webkit-scrollbar-track {
+				border-radius: 10px;
+				background-color: #f2f2f2;
+			}
+
+			.row::-webkit-scrollbar-thumb,
+			.content::-webkit-scrollbar-thumb,
+			.td::-webkit-scrollbar-thumb {
+				border-radius: 10px;
+				background-color: #0465AE;
+			}
+
+			.td>a {
+				display: block;
+				padding: 5px 20px;
+				line-height: 20px;
+				color: #0465AE !important;
+				background-color: #e6f5ff;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				font-weight: bold;
+				font-family: "微软雅黑";
+				margin-bottom: 5px;
+			}
+
+			.tr>span {
+				line-height: 70px;
+				float: right;
+				font-size: 23px;
+				font-weight: bold;
+				margin-right: 20px;
+				color: #0465AE;
+				font-family: '微软雅黑';
+				display: none;
+			}
+
+			.active>span,
+			.tr:hover>span {
+				color: #fff;
+			}
+
+			a:hover {
+				color: #0465AE;
+			}
+
+			table {
+				border-collapse: separate;
+			}
+
+			.trr {
+				width: 100%;
+				display: block;
+				line-height: 30px;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				margin-bottom: 5px;
+				cursor: pointer;
+			}
+
+			.trr>.trrdiv {
+				line-height: 20px;
+				background-color: #e6f5ff;
+				padding: 5px 20px;
+				overflow: hidden;
+				cursor: pointer;
+			}
+
+			.trr>.trrdiv>a {
+				color: #0465AE !important;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				font-weight: bold;
+				display: inline-block;
+				float: left;
+				width: 90%;
+				font-family: "微软雅黑";
+			}
+
+			.trr>.trrdiv>span {
+				display: none;
+				float: right;
+				color: #0465AE !important;
+				line-height: 20px;
+				font-size: 20px;
+				font-weight: bold;
+			}
+
+			.tdd {
+				max-height: 0;
+				transition: all .3s;
+				overflow: hidden;
+				background-color: #fff;
+			}
+
+			.activee>.tdd {
+				max-height: 10000px;
+				padding-top: 5px;
+			}
+
+			.tdd>a {
+				display: block;
+				padding: 0 28px;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			.tdd>a:hover {
+				color: #0465AE !important;
+				background-color: #e6f5ff;
+			}
+
+			.trrr {
+				width: 100%;
+				display: block;
+				line-height: 30px;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				margin-bottom: 5px;
+			}
+
+			.trrr>a {
+				color: #333 !important;
+				display: inline-block;
+				float: left;
+				max-width: 80%;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				white-space: nowrap;
+			}
+
+			.trrr>img {
+				transition: transform .3s;
+				width: 10px;
+				height: 7.77px;
+				margin: 12px 4px 00px 20px;
+				transform: rotate(-90deg);
+				display: inline-block;
+				float: left;
+				visibility: hidden;
+			}
+
+			.tddd {
+				max-height: 0;
+				transition: all .3s;
+				overflow: hidden;
+				display: block;
+				width: 100%;
+			}
+
+			.activeee>.tddd {
+				max-height: 10000px;
+			}
+
+			.activeee>img {
+				transform: rotate(0);
+			}
+
+			.tddd>div {
+				display: block;
+				line-height: 30px;
+				padding: 0 35px;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			.tddd>div:hover {
+				background-color: #e6f5ff;
+			}
+
+			.tddd>div>em {
+				margin-right: 5px;
+				display: inline-block;
+				float: left;
+				transform: scale(0.6, 0.6);
+			}
+
+			.tddd>div:hover>* {
+				color: #0465AE !important;
+			}
+
+			.tddd>div>a {
+				display: inline-block;
+				float: left;
+				width: 90%;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			.tdd>.trrr:last-child {
+				margin-bottom: 0 !important;
+			}
+
+			.content {
+				position: relative;
+			}
+
+			.content * {
+				max-width: 100%;
+			}
+		</style>
+	<script src="/cms_files/default/script/jslib/jquery.js"></script>
+ <script src="/cms_files/default/script/jslib/jquery.cookie.js"></script>
+ <script src="/cms_files/default/script/layui/layui.all.js"></script>
+ <script src="/cms_files/default/script/layui/layer/layer.js"></script>
+ <script src="/script/webglobal.js"></script>
+ <script src="/plugins/libs/require.js"></script>
+ <script src="/plugins/libs/load.js"></script>
+ <script src="/script/webgray.js"></script>
+ <script src="/script/webgray_1229426981_2387324.js"></script>
+ <link rel="stylesheet" href="/cms_files/default/css/iconfont.css" />
+<link rel="stylesheet" href="/cms_files/default/script/layui/css/layui.css" />
+<title>(〔2021〕第13号)松阳县人民政府 通 告</title>
+<meta name="ColId" content="1229426981">
+<meta name="SiteName" content="松阳县人民政府">
+<meta name="SiteDomain" content="www.songyang.gov.cn">
+<meta name="SiteIDCode" content="3311240009">
+<meta name="ColumnName" content="县政府文件">
+<meta name="ColumnType" content="其他文件">
+<meta name="ArticleTitle" content="(〔2021〕第13号)松阳县人民政府 通 告">
+<meta name="PubDate" content="2021-12-31 08:23">
+<meta name="ContentSource" content="松阳县">
+<meta name="Keywords" content="">
+<meta name="Author" content="">
+<meta name="Description" content="">
+<meta name="Url" content="/art/2021/12/31/art_1229426981_2387324.html">
+<meta name="server" content="/art/2021/12/31/art_1229426981_2387324.html">
+<meta name="extend1" content="53">
+<meta id="pagetype" content="1">
+</head>
+	<style>
+		.index-title {
+			text-align: center;
+			font-weight: bold;
+			color: #0465AE;
+			font-size: 32pt;
+			line-height: 1.5;
+			padding: 38px 20px;
+		}
+
+		.content {
+			max-height: 940px;
+			padding: 10px 20px 10px 20px;
+			font-size: 14px;
+			overflow-x: hidden;
+			overflow-y: auto;
+			font-family: '微软雅黑';
+			border-radius: 0px 5px 5px 0px;
+			border-right: 10px solid #fff;
+			width: 768px;
+			line-height: 1.6;
+		}
+
+		.title {
+			text-align: center;
+			font-size: 30px;
+			font-family: 华文中宋;
+			padding: 20px 0 30px 0;
+		}
+	</style>
+
+	<body><div id='barrierfree_container' pageTimestamp= '1781739117894'>
+		<div align="center">
+			<div class="bg">
+				<script src="/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/xxgk-header.js"></script>
+				
+				<table class="index" width="980" border="0" align="center" style="margin:0px">
+					<tr>
+						<style type="text/css">
+							.tddd>div>a {
+								color: #333 !important;
+							}
+						</style>
+						
+						<td width="240" align="left" valign="top" style="padding-right: 18px;float: left;margin-left: 36px;">
+							<table border="0">
+								<tr>
+									<script src="/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/xxgk-lm.js" type="text/javascript" charset="utf-8"></script>
+								</tr>
+							</table>
+						</td>
+						<script>
+							$(".tr").click(function(e) {
+								if ($(e.currentTarget).hasClass('active')) {
+									$(e.currentTarget).removeClass('active');
+									$(e.currentTarget).children('span').text('+');
+								} else {
+									$('.tr').removeClass('active');
+									$('.tr').children('span').text('+');
+									$(e.currentTarget).addClass('active');
+									$(e.currentTarget).children('span').text('-');
+								}
+								
+							})
+
+							$(".trr").click(function(e) {
+								if ($(e.currentTarget).hasClass('activee')) {
+									$(e.currentTarget).removeClass('activee');
+									$(e.currentTarget).children('.trrdiv').children('span').text('+');
+								} else {
+									$(e.currentTarget).addClass('activee');
+									$('.trr').children('.trrdiv').children('span').text('+');
+									$(e.currentTarget).children('.trrdiv').children('span').text('-');
+								}
+								e.stopPropagation();
+							})
+
+							$(".trrr").click(function(e) {
+								if ($(e.currentTarget).children('.tddd').children('div').length == 0) {
+									window.location.href = $(e.currentTarget).children('a').attr('href');
+									e.preventDefault();
+									e.stopPropagation();
+									return;
+								}
+
+								if ($(e.currentTarget).hasClass('activeee')) {
+									$(e.currentTarget).removeClass('activeee');
+								} else {
+									$(e.currentTarget).addClass('activeee');
+								}
+								e.stopPropagation();
+							})
+							$(".tddd>div").click(function(e) {
+								window.location.href = $(e.currentTarget).children('a').attr('href');
+								e.preventDefault();
+								e.stopPropagation();
+							})
+
+							for (i in $('.tr')) {
+								if ($('.tr').eq(Number(i)).children('.td').children().length > 0) {
+									$('.tr').eq(Number(i)).children('span').show();
+								}
+							}
+
+							for (i in $('.trr')) {
+								if ($('.trr').eq(Number(i)).children('.tdd').children().length > 0) {
+									$('.trr').eq(Number(i)).children('.trrdiv').children('span').show();
+								} else {
+									$('.trr').eq(Number(i)).children('.tdd').hide();
+								}
+							}
+
+							for (i in $('.trrr')) {
+								if ($('.trrr').eq(Number(i)).children('.tddd').children().length > 0) {
+									$('.trrr').eq(Number(i)).children('img').css('visibility', 'visible');
+								}
+							}
+						</script>
+						
+						<td width="770px" style="background-color: #fff;border:1px solid #ddd;float: right;margin-right: 36px;" align="center" valign="top">
+							<table align="center">
+								<tbody>
+<td>
+	<div class="one-list">
+		<a href="/index.html" class="CurrChnlCls">首页</a>
+		
+<a href="/col/col1229355049/index.html" class="CurrChnlCls"> >>
+			政务公开</a>
+		
+<a href="/col/col1229355054/index.html" class="CurrChnlCls"> >>
+			政府信息公开</a>
+		
+<a href="/col/col1229360576/index.html" class="CurrChnlCls"> >>
+			政府信息公开目录</a>
+		
+<a href="/col/col1229360652/index.html" class="CurrChnlCls"> >>
+			县政府文件及解读</a>
+		
+<a href="/col/col1229426981/index.html" class="CurrChnlCls"> >>
+			县政府文件</a>
+		
+
+	</div>
+</td>
+
+<style>
+	.one-list{
+		padding: 10px;
+		box-sizing: border-box;
+		background-color: #0465AE;
+	}
+
+	.one-list a {
+		color: #FFF;
+	}
+
+	.one-list table {
+		display: inline;
+		vertical-align: middle;
+	}
+
+	.row {
+		margin-top: 10px;
+	}
+</style>
+
+<tr>	<td>
+		<div class="index-title">
+			(〔2021〕第13号)松阳县人民政府 通 告
+		</div>
+		<div class="zdz" style="margin-bottom: 20px;border-bottom: 1px solid #ccc;text-align: center;padding-bottom: 20px;font-size: 15px;">
+			<span>索引号：1133252877070942X5/2021-16308</span>
+			<span>发布机构： 信息公开中心</span> 
+			<span>来源：松阳县</span>
+			发布时间：2021-12-31 08:23
+			<p class="wh">文号：</p><span style="margin-left:10px">点击数：<lable id="artcount"></lable></span>
+		</div>
+		<script>
+			if($('.wh').text() == '文号：'){$('.wh').hide()}
+		</script>
+		<div class="content">
+			
+			
+			
+			<p style="text-align: left; text-indent: 2em;">西屏街道上连头村项山前滑坡等4处地质灾害隐患点，通过避让搬迁或工程治理，原地质灾害威胁对象已解除危险，现予以通告，通告时间：2021年12月16日至2021年12月22日。</p><p style="text-align: left; text-indent: 2em;">附件：松阳县2021年第一批威胁人数小于30人的地质灾害隐患点核销名单</p><p style="text-align: left; text-indent: 2em;">松阳县人民政府</p><p style="text-align: left; text-indent: 2em;">2021年12月16日</p><p style="text-align: left; text-indent: 2em;">（此件公开发布）<a href="/api-gateway/jpaas-web-server/front/document/file-download?fileUrl=/cms_files/jcms1/web3659/site/attach/0/27fc2ceeae344df48c1ae8f021ba8496.pdf"><img style="border:none;" src="/cms_files/default/module/jslib/icons/acrobat.png" />地质灾害隐患点核销通告(黑章).pdf</a><a href="/api-gateway/jpaas-web-server/front/document/file-download?fileUrl=/cms_files/jcms1/web3659/site/attach/0/771dcd6700cc4637b9df7b0660f4f3c3.xlsx"><img style="border:none;" src="/cms_files/default/module/jslib/icons/excel.png" />附件：松阳县2021年第一批威胁人数小于30人的地质灾害隐患点核销名单.xlsx</a></p>
+			
+			
+			<div style="margin-left: 2em;" class="fj">附件：<a href="" target="_blank"></a></div>
+			<div style="margin-left: 2em;" class="fj2">附件：<a href="" target="_blank"></a></div>
+		</div>
+
+	</td>
+</tr>
+<script>
+	if ($(".fj").text() == '附件：') {
+		$(".fj").hide();
+	}
+	if ($(".fj2").text() == '附件：') {
+		$(".fj2").hide();
+	}
+	for (i in $(".zdz span")) {
+		if ($(".zdz span").eq(i).text() == "发布机构：" || $(".zdz span").eq(i).text() == "索引号：") {
+			$(".zdz span").eq(i).hide()
+		}
+	}
+
+	for (i in $('a')) {
+		if ($('a').eq(i).attr("href").indexOf('W') == "0" || $('a').eq(i).attr("href").indexOf('P') == "0") {
+			$('a').eq(i).attr("href", '/picture/old/' + $('a').eq(i).attr("href"))
+		}
+	}
+</script>
+
+
+									 
+									 <div class="fr share share-component social-share" id="share-2">
+
+									</div>
+									<script src="/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/share.min.js"></script>
+									<script src="/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/shareArticle.js"></script>
+									<link rel="stylesheet" href="/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/share.min.css">
+								</tbody>
+							</table>
+						</td>
+					</tr>
+				</table>
+
+			
+				<script src="/cms_files/websongyangxianrenminzhengfumenhuwangzhan/pubtplobject/defaultSet/590842/images/xxgk-footer.js"></script>
+			</div>
+		</div>
+
+	<script src="/cms_files/filemanager/1572935/script/juba/jubascript.js?v=4.5.12.1-ZJSJYH-U39"></script>
+ </div></body>
+
+</html>

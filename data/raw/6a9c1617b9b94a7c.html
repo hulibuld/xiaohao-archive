@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0" />
+    <title>政策一网通</title>
+    <link rel="stylesheet" href="css/hanweb.css" />
+    <link rel="stylesheet" media="screen and (min-device-width:768px)" href="css/detail.css" />
+    <link rel="stylesheet" media="screen and (min-width: 100px) and (max-width: 767px)" href="css/detail_app.css" />
+    <!-- <link rel="stylesheet" href="css/laydate.css" /> -->
+    <script src="js/jquery.min.js" charset="utf-8"></script>
+    <script src="js/detail.js"></script>
+    <script src="./js/pdfjs/build/pdf.js"></script>
+    <!-- 引入 layui.js -->
+    <script src="js/laydate.js"></script>
+    <script defer async type="text/javascript" src="//wza.zj.gov.cn/cniil/assist.js?sid=11963&pos=left&bar=0"></script>
+  </head>
+
+  <body>
+    <div class="head rd">
+      <div class="head_box">
+        <div class="head_box_bottom">
+          <div class="head_box_bottom_top">
+            <a href="//www.zj.gov.cn/col/col1229614259/index.html" title="浙江省政策文件库">
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lc">
+      <span class="lcts">当前位置:</span>
+      <a href="index.htm" title="浙江省法规规章规范性文件库">浙江省法规规章规范性文件库</a>
+      <span>></span>
+      <a href="list.htm" title="文件检索">文件检索</a>
+      <span>></span>
+      <a title="文件内容" href="">文件内容</a>
+    </div>
+
+    <!-- 主体 -->
+    <div class="main cf">
+      <div class="location"><span class="diqu" id="diqu"></span></div>
+      <!-- 摘要 -->
+      <div class="detail-summary">
+        <div class="summary-item" id="isource"><span class="sub-font">制定机关: </span><span class="isource"></span></div>
+        <div class="summary-item" id="issue2"><span class="sub-font">发文字号 : </span><span class="issue2"></span></div>
+        <div class="summary-item" id="publishtime"><span class="sub-font xtheme-font">公布日期: </span><span class="publishtime"></span></div>
+        <div class="summary-item" id="validity2"><span class="sub-font validity-font">有效性: </span><span class="validity2"></span></div>
+        <div class="summary-item" id="deploytime"><span class="sub-font issue-font">施行日期: </span><span class="deploytime"></span></div>
+        
+        <div class="summary-item" id="xtheme"><span class="sub-font xtheme-font">主题分类: </span><span class="xtheme"></span></div>
+        <div class="summary-item" id="publish-unit"><span class="sub-font">发文机关: </span><span class="publish-unit"></span></div>
+        <div class="summary-item" id="issue"><span class="sub-font issue-font">发文字号: </span><span class="issue"></span></div>
+        <div class="summary-item" id="finish-time"><span class="sub-font">成文日期: </span><span class="finish-time"></span></div>
+        <div class="summary-item" id="validity"><span class="sub-font validity-font">有效性: </span><span class="validity"></span></div>
+        <div class="summary-item" id="registnumber"><span class="sub-font registnumber-font">规范性文件统一编号: </span><span class="registnumber"></span></div>
+      </div>
+      <!-- 标题 -->
+      <div class="detail-title"></div>
+      <!-- 来源 -->
+      <div class="detail-set">
+        <span><span>日期: </span><span class="finish-time set-day"></span><span> 来源：</span><span class="detail-source"></span></span>
+        <span>
+          字体：[ 
+          <span class="font-large"> 大 </span> 
+          <span class="font-mid"> 中 </span> 
+          <span class="font-small"> 小 </span>
+           ]
+          </span>
+      </div>
+      <!-- 详情 -->
+      <div class="get_list" id="get_list"></div>
+      <iframe class="pdf-view" scrolling="no" readlabel height="1000" width="90%" frameborder="0" allowfullscreen id="pdfView"></iframe>
+    </div>
+  </body>
+  <footer>
+    <div class="list-footer">
+        <div class="list-footer-top">
+          <div class="list-footer-top-1">
+            <div>浙江省人大常委会主办</div>
+            <div class="list-footer-top-kg">浙江省人大常委会法工委承办</div>
+            <a href="./contact.htm">联系我们</a>
+          </div>
+          <div>技术支持：浙江省人大常委会办公厅信息中心</div>
+          <div>浙ICP备05000002号</div>
+        </div>
+        <div class="list-footer-mid"><img src="images/patb.jpg" alt="" />浙公网安备33010602010054号</div>
+        <div class="list-footer-bottom"><img src="images/red.png" alt="" /></div>
+      </div>
+  </footer>
+</html>

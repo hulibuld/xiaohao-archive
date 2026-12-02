@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>销号 · 浙江省地质灾害隐患点核销档案</title>
+<meta name="description" content="浙江省各县（市、区）人民政府地质灾害隐患点核销公告的可检索汇总：200 条核销记录（64 份公告）、54 条未见核销公告的公开记录、39 个县级区划、四层专题图。">
+<link rel="stylesheet" href="styles.css?v=61">
+<link rel="modulepreload" href="terrain3d.js?v=61">
+<link rel="modulepreload" href="vendor/three.module.js">
+<link rel="prefetch" href="archive.html">
+<link rel="prefetch" href="sources.html">
+</head>
+<body>
+<h1 class="sr-only">销号 · 浙江省地质灾害隐患点核销档案</h1>
+<noscript><div class="nojs"><b>本站需启用 JavaScript 才能交互检索。</b>
+<p>核心数字（静态）：200 条已核销记录，出自 64 份政府核销公告，覆盖 39 个县级区划；另有 54 条未检索到核销公告的公开记录（10 条隐患点公告、44 条事件/报道）。全省累计核销 6308 处（省自然资源厅口径）。</p>
+<p>数据为公开公告整理，仅供查阅，不构成任何风险判断；不发布预报预警，不含精确坐标，不做危险等级评价。详见 <a href="sources.html">来源与判断</a> 与 <a href="archive.html">深档案</a>。</p></div></noscript>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#" id="brandHome">
+      <span class="seal" aria-hidden="true"><img src="brand-globe.png?v=1" alt="" width="32" height="32"></span>
+      <span class="brand-t"><img class="brand-ink" src="brand-ink.png?v=1" alt="销号" width="66" height="34"><em>浙江省地质灾害隐患点核销档案</em></span>
+    </a>
+
+    <div class="searchwrap">
+      <input id="q" type="search" autocomplete="off" spellcheck="false"
+             placeholder="县市 / 乡镇 / 隐患点名称，输入一个字开始联想"
+             aria-label="搜索县市、乡镇或隐患点名称" aria-autocomplete="list" aria-controls="ac" aria-expanded="false">
+      <div class="ac" id="ac" role="listbox" aria-label="搜索候选" hidden></div>
+    </div>
+
+    <nav class="nav">
+      <a href="#" id="navMap" data-view="map">地图</a>
+      <a href="#" id="navStats" data-view="stats">统计</a>
+      <a href="archive.html">深档案</a>
+      <a href="sources.html">来源与判断</a>
+    </nav>
+
+    <div class="clockbox" aria-label="当前时间">
+      <b id="clock">--:--:--</b>
+      <span id="clockDate"></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 第一界面：全省地图 ============ -->
+<main id="viewProvince">
+  <div class="wrap">
+
+    <p class="introline">浙江省 200 条隐患点核销记录，出自 64 份县级政府公告；其中 92 条（46%）未载明核销条件或方式（按公告计，64 份中 25 份全部未载明）。本档案是公开公告的样本汇编，不是全省全量台账，也不是风险地图；核销不等于永久无风险。仅供查阅，不构成风险判断。</p>
+
+    <div class="pbar">
+      <div class="legendbox" id="lgBox"></div>
+    </div>
+
+    <div class="stagewrap" id="stagewrapP">
+      <div class="stage" id="stage">
+        <div class="stage-loading" id="stageLoading">三维地形加载中…</div>
+      </div>
+
+      <div class="layers-in">
+        <div class="layers" id="layersP" role="group" aria-label="专题图层">
+          <button class="lay on" type="button" data-layer="count" aria-pressed="true">核销记录</button>
+          <button class="lay" type="button" data-layer="ndvi" aria-pressed="false">植被绿度</button>
+          <button class="lay" type="button" data-layer="landuse" aria-pressed="false">土地利用</button>
+          <button class="lay" type="button" data-layer="elev" aria-pressed="false">海拔·等高线</button>
+        </div>
+      </div>
+
+      <div class="north" id="northP" title="正北">
+        <svg viewBox="0 0 44 56" aria-hidden="true">
+          <path class="narrow" d="M22 2 L38 52 L22 41 L6 52 Z"/>
+        </svg>
+        <b>N</b>
+      </div>
+
+      <div class="stagetools">
+        <button class="ghost" id="resetView" type="button">摆正视角</button>
+        <button class="ghost" id="shotP" type="button">导出图片</button>
+      </div>
+      <div class="scalewrap"><div class="scalebar" id="scaleP"></div></div>
+      <div class="stagehint" aria-hidden="true"><span class="hm">左键拖动平移 · 右键或 Shift+拖动旋转 · 滚轮朝光标缩放</span><span class="ht">单指平移 · 双指旋转与缩放</span></div>
+    </div>
+
+    <div class="timeline" id="timelineP">
+      <div class="tl-head">
+        <label for="year">核销年份</label>
+        <span class="tl-ctl">
+          <button class="tl-play" id="playP" type="button" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 6.5v11l9.3-5.5z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></button>
+          <output id="yearOut">截至 2026 年</output>
+        </span>
+      </div>
+      <input id="year" type="range" min="2018" max="2026" value="2026" step="1">
+      <div class="tl-scale"><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>2026</span></div>
+    </div>
+    <p class="tl-note">核销轨按公告落款年累计；隐患公告按落款年、事件记录按事件/报道年计入，时间含义不同。无落款年份者按公告 URL 年份补入着色。</p>
+
+    <ul class="kpis" id="stats"></ul>
+
+    <section class="results" id="results" hidden>
+      <div class="sec-head">
+        <h2 id="resultsTitle">检索结果</h2>
+        <button class="ghost" id="clearBtn" type="button">清除</button>
+      </div>
+      <div id="resultsSub"></div>
+      <ul class="rlist" id="rlist"></ul>
+    </section>
+
+  </div>
+</main>
+
+<!-- ============ 第二界面：统计 ============ -->
+<main id="viewStats" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>这批档案自己说了什么</h2>
+      <p class="sub">本页各图仅统计本站实际收录的 200 条已核销记录，出自 64 份政府核销公告。省厅口径为累计 6308 处，本站所收是其中能公开检索、能逐条点回原文的部分。
+        各图同时给出两个计数口径：<b>记录行</b>＝公告表格里的隐患点条目，<b>公告份</b>＝独立公告文件数（一份公告可含多行，平均每份 3.1 行）；暖柱为行、绿柱为份。
+        另有 54 条未检索到核销公告的公开记录（10 条隐患点公告、44 条事件/报道），在地图与县页单独成轨，不计入这些图。两种口径同时出现处并列呈现，不作差额推算。</p>
+    </div>
+
+    <div class="figgrid">
+      <figure class="fig">
+        <figcaption><b>一年销掉多少</b><span>按公告写明的核销年份堆叠</span></figcaption>
+        <div id="chYear"></div>
+        <p class="fignote">左柱＝该年核销记录行（按类型堆叠），绿柱＝该年落款的公告份数。2023 与 2024 同为 28 行，实际只有 4 份 vs 17 份公告——行数持平不等于核销频次持平。2020 年无柱：本站未检索到该年落款的核销公告，缺载不能推定该年未发生核销。本图按公告写明的落款年份计 197 行；另 3 行落款缺失（磐安 2025 年公告，年份据公告 URL 补得）不计入本图，见县图与地图的补年口径。</p>
+      </figure>
+
+      <figure class="fig">
+        <figcaption><b>几月销得最多</b><span>核销公告的落款月份</span></figcaption>
+        <div id="chMonth"></div>
+        <p class="fignote">左柱＝落款该月的记录行（红≥20 行），绿柱＝该月落款的公告份数。4 月 60 行里 49 行（82%）来自余杭、瓯海、温岭 3 份公告，是批量披露造成的假峰；12 月 50 行出自 18 份公告，才是覆盖面最广的月份。落款月份为行文时间，据此不能推断灾害发生的月份分布，也不宜径行归因于某个行政节点。</p>
+      </figure>
+
+      <figure class="fig">
+        <figcaption><b>公告落款月份日历</b><span>年 × 月热力 · 回溯统计</span></figcaption>
+        <div id="chCal"></div>
+        <p class="fignote">每格＝该年该月落款的记录行数，色越深越多。点任意格列出那个月的全部原始记录，再点一条回到公告原文。</p>
+      </figure>
+
+      <figure class="fig">
+        <figcaption><b>销掉的都是什么</b><span>灾害类型构成</span></figcaption>
+        <div id="chType"></div>
+        <p class="fignote">滑坡与崩塌合计 76.5%，为本省隐患点的主体：多为屋后边坡、切坡等点状隐患，与流域性洪涝灾害的台账口径不同。</p>
+      </figure>
+
+      <figure class="fig">
+        <figcaption><b>凭什么销的</b><span>公告写明的核销条件</span></figcaption>
+        <div id="chDisposal"></div>
+        <p class="fignote">空心条为公告未载明核销条件的 92 条记录，占全部 200 条的 46%；按公告计，64 份中 25 份全部未载明（39%）、27 份至少一条未载明（42%）。这里只统计「核销条件/方式」是否写出，不代表公告没有其他技术依据。</p>
+      </figure>
+
+      <figure class="fig">
+        <figcaption><b>集中在哪几个县</b><span id="topSub">按记录行前 12 名与累计占比</span></figcaption>
+        <div id="chTop"></div>
+        <p class="fignote">每行同时印「N 行·M 份」，表头右侧可切换按记录行或按公告份排序。行数集中不等于核销频繁：前 5 县占 48% 的行，但文成 17 行仅 1 份公告、余杭 22 行仅 2 份。按公告份数，淳安、磐安、缙云、婺城、浦江各 3 份居前——抽查与复核宜优先覆盖这些逐次发布公告的县，而非单份长表县。</p>
+      </figure>
+
+      <figure class="fig">
+        <figcaption><b>十一个市，公开到了几个县</b><span>有公告的县 / 该市全部县区</span></figcaption>
+        <div id="chCity"></div>
+        <p class="fignote">覆盖率＝该市可检索到核销公告的县数／该市全部县区数；未检索到公告仅表示未公开，不能据此认定未核销。90 个县级区划中 39 个可检索到核销公告。嘉兴全市 0 条并非漏查：秀洲区 2021 年防治方案载明当地「不存在发生山区崩塌、滑坡、泥石流等突发性地质灾害的地质条件」，嘉兴的灾种为区域性地面沉降，不纳入点状核销台账（详见来源与判断）。其余 51 县暂无可检索公告，其核销情况本站无从记载。</p>
+      </figure>
+
+      <figure class="fig">
+        <figcaption><b>被销掉的点，当年威胁多少人</b><span>本站样本与省厅全量并排</span></figcaption>
+        <div id="chPp"></div>
+        <p class="fignote" id="ppNote">两口径范围不同，不作差额推算：本站仅收录公开可查的公告。本站 33 条给了人数合计 1007 人，其余 167 条公告没写人数。本站仅 33 条写明人数，样本过小，不做偏倚判断。</p>
+      </figure>
+
+      <figure class="fig">
+        <figcaption><b>公告里到底写了什么</b><span>六项关键信息的填写率</span></figcaption>
+        <div id="chComplete"></div>
+        <p class="fignote">核销条件填写率 54%，威胁人数填写率 16.5%。多数公告未载明核销条件或方式，也未载明核销时点的威胁对象。</p>
+      </figure>
+
+      <figure class="fig">
+        <figcaption><b>成因线索：哪些词反复出现</b><span>名称 / 正文成因词频次</span></figcaption>
+        <div id="chTags"></div>
+        <p class="fignote">一条记录可含多个成因词，合计频次大于记录数。原文载明与本站推断的标签均计入频次；记录抽屉内两轨分别标注，推断线索不混入公告内容。</p>
+      </figure>
+    </div>
+  </div>
+</main>
+
+<!-- ============ 第三界面：县 ============ -->
+<main id="viewCounty" hidden>
+  <div class="ctop">
+    <div class="wrap ctop-in">
+      <button class="ghost" id="cBack" type="button">← 全省</button>
+      <div class="ctitle">
+        <h2 id="cName">县</h2>
+        <span class="dim" id="cMeta"></span>
+        <span class="cweather" id="cWeather" hidden></span>
+      </div>
+      <div class="cpager" id="cPager"></div>
+    </div>
+  </div>
+
+  <div class="wrap cstageouter">
+  <div class="cstagewrap" id="cstagewrap">
+    <div class="stage tall" id="cstage">
+      <div class="stage-loading" id="cstageLoading">本县地形加载中…</div>
+    </div>
+
+    <div class="layers-in">
+      <div class="layers" id="layersC" role="group" aria-label="专题图层">
+        <button class="lay on" type="button" data-layer="count" aria-pressed="true">核销记录</button>
+        <button class="lay" type="button" data-layer="ndvi" aria-pressed="false">植被绿度</button>
+        <button class="lay" type="button" data-layer="landuse" aria-pressed="false">土地利用</button>
+        <button class="lay" type="button" data-layer="elev" aria-pressed="false">海拔·等高线</button>
+      </div>
+    </div>
+
+    <div class="north" id="northC" title="正北">
+      <svg viewBox="0 0 44 56" aria-hidden="true">
+        <path class="narrow" d="M22 2 L38 52 L22 41 L6 52 Z"/>
+      </svg>
+      <b>N</b>
+    </div>
+
+    <div class="cbottom">
+      <div class="stagetools">
+        <button class="ghost" id="cReset" type="button">摆正视角</button>
+        <button class="ghost" id="shotC" type="button">导出图片</button>
+      </div>
+      <div class="cmaplegend">
+        <span id="cLegend">本县地形</span>
+      </div>
+    </div>
+    <div class="scalewrap"><div class="scalebar" id="scaleC"></div></div>
+    <div class="stagehint" aria-hidden="true"><span class="hm">左键拖动平移 · 右键或 Shift+拖动旋转 · 滚轮朝光标缩放</span><span class="ht">单指平移 · 双指旋转与缩放</span></div>
+  </div>
+  </div>
+
+  <div class="wrap cbody">
+    <div class="timeline" id="timelineC">
+      <div class="tl-head">
+        <label for="cyear">核销年份</label>
+        <span class="tl-ctl">
+          <button class="tl-play" id="cPlay" type="button" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 6.5v11l9.3-5.5z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></button>
+          <output id="cyearOut">截至 2026 年</output>
+        </span>
+      </div>
+      <input id="cyear" type="range" min="2018" max="2026" value="2026" step="1">
+      <div class="tl-scale"><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>2026</span></div>
+    </div>
+
+    <div class="cstats" id="cStats"></div>
+    <div class="cArc" id="cArc" hidden></div>
+
+    <div class="figgrid cfigs">
+      <figure class="fig">
+        <figcaption><b>这个县哪一年销的</b><span>按核销年份 · 落款缺失者按公告 URL 补年</span></figcaption>
+        <div id="cYear"></div>
+      </figure>
+      <figure class="fig">
+        <figcaption><b>销掉的是什么</b><span>灾害类型</span></figcaption>
+        <div id="cType"></div>
+      </figure>
+      <figure class="fig">
+        <figcaption><b>凭什么销的</b><span>核销条件</span></figcaption>
+        <div id="cDisp"></div>
+      </figure>
+    </div>
+
+    <div class="clist-head">
+      <h3>核销记录</h3>
+      <span class="dim" id="cListMeta"></span>
+    </div>
+    <ul class="rlist" id="cList"></ul>
+  </div>
+</main>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-mask" id="drawerMask"></div>
+  <article class="drawer-body" id="drawerBody" role="dialog" aria-modal="true"></article>
+</div>
+
+<footer class="foot-bar">
+  <div class="wrap">
+    <span>销号 · 浙江省地质灾害隐患点核销档案</span>
+    <span class="dim">数据为公开公告整理，仅供查阅，不构成任何风险判断</span>
+  </div>
+</footer>
+
+<div id="bgSync" aria-hidden="true"></div>
+<script src="clock.js?v=1" defer></script>
+<script src="charts.js?v=20" defer></script>
+<script src="app.js?v=81"></script>
+</body>
+</html>

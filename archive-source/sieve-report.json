@@ -1,0 +1,115 @@
+{
+ "threshold_px": 128,
+ "fill_rule": "open",
+ "output_res": 2048,
+ "approx_min_mapping_unit_km2": 3.103,
+ "gsd_m_per_px": 236.8,
+ "landuse": {
+  "orig_bytes": 793664,
+  "new_bytes": 228066,
+  "removed_components": 343009,
+  "changed_px": 1094524,
+  "changed_pct": 11.6,
+  "coverage_pct": 38.63,
+  "classes": [
+   {
+    "key": 0,
+    "name": "林地",
+    "rgb": [
+     58,
+     110,
+     64
+    ],
+    "px": 2080628,
+    "pct_of_valid": 57.08
+   },
+   {
+    "key": 1,
+    "name": "草地",
+    "rgb": [
+     168,
+     196,
+     120
+    ],
+    "px": 44667,
+    "pct_of_valid": 1.23
+   },
+   {
+    "key": 2,
+    "name": "耕地",
+    "rgb": [
+     222,
+     201,
+     126
+    ],
+    "px": 361420,
+    "pct_of_valid": 9.91
+   },
+   {
+    "key": 3,
+    "name": "建设用地",
+    "rgb": [
+     188,
+     110,
+     102
+    ],
+    "px": 170298,
+    "pct_of_valid": 4.67
+   },
+   {
+    "key": 4,
+    "name": "裸地",
+    "rgb": [
+     214,
+     205,
+     188
+    ],
+    "px": 113200,
+    "pct_of_valid": 3.11
+   },
+   {
+    "key": 5,
+    "name": "永久水体",
+    "rgb": [
+     169,
+     198,
+     216
+    ],
+    "px": 874140,
+    "pct_of_valid": 23.98
+   },
+   {
+    "key": 6,
+    "name": "湿地",
+    "rgb": [
+     126,
+     178,
+     168
+    ],
+    "px": 970,
+    "pct_of_valid": 0.03
+   },
+   {
+    "key": 7,
+    "name": "其他",
+    "rgb": [
+     220,
+     214,
+     200
+    ],
+    "px": 0,
+    "pct_of_valid": 0.0
+   }
+  ]
+ },
+ "water_mask": {
+  "orig_bytes": 110336,
+  "new_bytes": 39242,
+  "total_components": 26021,
+  "removed_components": 25932,
+  "removed_px": 86397,
+  "removed_pct": 0.92
+ },
+ "note": "制图综合：筛除小于阈值的零散斑块，被删像素并入最近主导类；nodata 不动。非逐像素忠实原始分类。",
+ "built": "2026-11-20"
+}

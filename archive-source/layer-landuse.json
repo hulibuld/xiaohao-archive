@@ -1,0 +1,135 @@
+{
+ "year": 2021,
+ "source": "ESA WorldCover 10m v200",
+ "gsd": 10,
+ "bbox": [
+  118.0,
+  27.0,
+  123.0,
+  31.25
+ ],
+ "size": [
+  6144,
+  6144
+ ],
+ "classes": [
+  {
+   "key": "forest",
+   "name": "林地",
+   "rgb": [
+    58,
+    110,
+    64
+   ],
+   "codes": [
+    10,
+    20
+   ],
+   "px": 17983779,
+   "pct_of_valid": 54.81
+  },
+  {
+   "key": "grass",
+   "name": "草地",
+   "rgb": [
+    168,
+    196,
+    120
+   ],
+   "codes": [
+    30
+   ],
+   "px": 958852,
+   "pct_of_valid": 2.92
+  },
+  {
+   "key": "cropland",
+   "name": "耕地",
+   "rgb": [
+    222,
+    201,
+    126
+   ],
+   "codes": [
+    40
+   ],
+   "px": 3331857,
+   "pct_of_valid": 10.15
+  },
+  {
+   "key": "built",
+   "name": "建设用地",
+   "rgb": [
+    188,
+    110,
+    102
+   ],
+   "codes": [
+    50
+   ],
+   "px": 2167187,
+   "pct_of_valid": 6.61
+  },
+  {
+   "key": "bare",
+   "name": "裸地",
+   "rgb": [
+    214,
+    205,
+    188
+   ],
+   "codes": [
+    60
+   ],
+   "px": 241408,
+   "pct_of_valid": 0.74
+  },
+  {
+   "key": "water",
+   "name": "永久水体",
+   "rgb": [
+    169,
+    198,
+    216
+   ],
+   "codes": [
+    80
+   ],
+   "px": 8110134,
+   "pct_of_valid": 24.72
+  },
+  {
+   "key": "wetland",
+   "name": "湿地",
+   "rgb": [
+    126,
+    178,
+    168
+   ],
+   "codes": [
+    90
+   ],
+   "px": 17373,
+   "pct_of_valid": 0.05
+  },
+  {
+   "key": "other",
+   "name": "其他",
+   "rgb": [
+    220,
+    214,
+    200
+   ],
+   "codes": [],
+   "px": 1,
+   "pct_of_valid": 0.0
+  }
+ ],
+ "coverage": 86.92,
+ "items": [
+  "ESA_WorldCover_10m_2021_v200_N27E117",
+  "ESA_WorldCover_10m_2021_v200_N27E120",
+  "ESA_WorldCover_10m_2021_v200_N30E117",
+  "ESA_WorldCover_10m_2021_v200_N30E120"
+ ]
+}

@@ -1,0 +1,22 @@
+invalid pdf header: b'<!DOC'
+EOF marker not found
+ERR application/msword http://www.cixi.gov.cn/api-gateway/jpaas-web-server/front/document/file-download
+ERR OSError: File contains no valid workbook part http://www.kq.gov.cn/attach/xgtj/zwgk/dzzhfz/201904/P020190402429990705915.xls
+ERR TimeoutError: The read operation timed out http://www.zjqy.gov.cn/api-gateway/jpaas-web-server/front/document/file-download
+OK ref=  354 http://www.zjqy.gov.cn/api-gateway/jpaas-web-server/front/document/file-download?fileUrl=/
+ERR OSError: File contains no valid workbook part http://www.zjwy.gov.cn/api-gateway/jpaas-web-server/front/document/download?file
+OK ref=  231 https://www.longquan.gov.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=Y
+OK ref=  461 https://www.longquan.gov.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=Y
+OK ref=    0 https://www.qdh.gov.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5Uzz
+OK ref=    0 https://www.qdh.gov.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5Uzz
+OK ref=  242 https://www.suichang.gov.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=Y
+OK ref=  736 https://www.suichang.gov.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=Y
+OK ref=  142 https://www.zhuji.gov.cn/api-gateway/jpaas-web-server/front/document/file-download?fileUrl
+ERR IncompleteRead: IncompleteRead(327213 bytes read, 1637264 mo https://www.zj.gov.cn/api-gateway/jpaas-web-server/front/document/download?fileU
+OK ref= 2710 https://www.zj.gov.cn/api-gateway/jpaas-web-server/front/document/file-download?fileUrl=/c
+OK ref= 1341 https://www.zj.gov.cn/api-gateway/jpaas-web-server/front/document/file-download?fileUrl=/c
+OK ref=  286 https://www.zj.gov.cn/api-gateway/jpaas-web-server/front/document/file-download?fileUrl=/c
+OK ref=  517 https://www.zj.gov.cn/api-gateway/jpaas-web-server/front/document/file-download?fileUrl=/c
+ERR TimeoutError: The read operation timed out https://www.zj.gov.cn/api-gateway/jpaas-web-server/front/document/file-download?
+ERR PdfStreamError: Stream has ended unexpectedly https://www.zj.gov.cn/cms_files/jcms1/web3096/site/script/pdf/web/viewer.html?pd
+ok=12 err=7

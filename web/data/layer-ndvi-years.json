@@ -1,0 +1,67 @@
+{
+ "2018": {
+  "from": "2018-05-16",
+  "to": "2018-10-13",
+  "tiles": 24,
+  "scenes": 216,
+  "gsd": 10,
+  "source": "Sentinel-2 L2A",
+  "nlev": 64
+ },
+ "2019": {
+  "from": "2019-05-22",
+  "to": "2019-10-11",
+  "tiles": 24,
+  "scenes": 214,
+  "gsd": 10,
+  "source": "Sentinel-2 L2A",
+  "nlev": 64
+ },
+ "2020": {
+  "from": "2020-05-15",
+  "to": "2020-10-13",
+  "tiles": 24,
+  "scenes": 216,
+  "gsd": 10,
+  "source": "Sentinel-2 L2A",
+  "nlev": 64
+ },
+ "2021": "2021-07-28",
+ "2022": "2022-07-28",
+ "2023": {
+  "from": "2023-05-15",
+  "to": "2023-10-15",
+  "tiles": 24,
+  "scenes": 216,
+  "gsd": 10,
+  "source": "Sentinel-2 L2A",
+  "nlev": 64
+ },
+ "2024": {
+  "from": "2024-05-17",
+  "to": "2024-10-14",
+  "tiles": 24,
+  "scenes": 216,
+  "gsd": 10,
+  "source": "Sentinel-2 L2A",
+  "nlev": 64
+ },
+ "2025": {
+  "from": "2025-05-27",
+  "to": "2025-10-13",
+  "tiles": 24,
+  "scenes": 216,
+  "gsd": 10,
+  "source": "Sentinel-2 L2A",
+  "nlev": 64
+ },
+ "2026": {
+  "from": "2026-05-17",
+  "to": "2026-10-14",
+  "tiles": 24,
+  "scenes": 216,
+  "gsd": 10,
+  "source": "Sentinel-2 L2A",
+  "nlev": 64
+ }
+}
