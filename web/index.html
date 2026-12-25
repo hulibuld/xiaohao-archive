@@ -5,11 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>销号 · 浙江省地质灾害隐患点核销档案</title>
 <meta name="description" content="浙江省各县（市、区）人民政府地质灾害隐患点核销公告的可检索汇总：200 条核销记录（64 份公告）、54 条未见核销公告的公开记录、39 个县级区划、四层专题图。">
-<link rel="stylesheet" href="styles.css?v=61">
-<link rel="modulepreload" href="terrain3d.js?v=61">
-<link rel="modulepreload" href="vendor/three.module.js">
-<link rel="prefetch" href="archive.html">
-<link rel="prefetch" href="sources.html">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <h1 class="sr-only">销号 · 浙江省地质灾害隐患点核销档案</h1>
@@ -20,8 +16,8 @@
 <header class="topbar" id="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#" id="brandHome">
-      <span class="seal" aria-hidden="true"><img src="brand-globe.png?v=1" alt="" width="32" height="32"></span>
-      <span class="brand-t"><img class="brand-ink" src="brand-ink.png?v=1" alt="销号" width="66" height="34"><em>浙江省地质灾害隐患点核销档案</em></span>
+      <span class="seal" aria-hidden="true"><img src="./brand-globe.png" alt="" width="32" height="32"></span>
+      <span class="brand-t"><img class="brand-ink" src="./brand-ink.png" alt="销号" width="66" height="34"><em>浙江省地质灾害隐患点核销档案</em></span>
     </a>
 
     <div class="searchwrap">
@@ -56,7 +52,7 @@
     </div>
 
     <div class="stagewrap" id="stagewrapP">
-      <div class="stage" id="stage">
+      <div class="stage glflat" id="stage">
         <div class="stage-loading" id="stageLoading">三维地形加载中…</div>
       </div>
 
@@ -287,8 +283,6 @@
 </footer>
 
 <div id="bgSync" aria-hidden="true"></div>
-<script src="clock.js?v=1" defer></script>
-<script src="charts.js?v=20" defer></script>
-<script src="app.js?v=81"></script>
+<script type="module" src="./app.js"></script>
 </body>
 </html>

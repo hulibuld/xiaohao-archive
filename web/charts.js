@@ -20,6 +20,7 @@
     '其他': '#a89f8d', '塌陷': '#6b6257', '未写明': '#cfc9bb'
   };
   const C = {
+    paper: '#f7f5f0',
     ink: '#14161a', ink2: '#4a515c', ink3: '#818894',
     line: '#e2ded4', axis: '#b9b3a4',
     warm: '#c07f45', deep: '#9d5228', red: '#c0392b',
@@ -391,7 +392,7 @@
             ' L ' + x2.toFixed(2) + ' ' + y2.toFixed(2) +
             ' A ' + r + ' ' + r + ' 0 ' + big + ' 0 ' + x3.toFixed(2) + ' ' + y3.toFixed(2) + ' Z';
         s += '<path data-tr="type:' + esc(it.label) + '" d="' + d + '" fill="' + (TYPE_COLOR[it.label] || C.ghost) + '"' +
-          ' fill-rule="evenodd" stroke="' + (C.paper || '#f7f5f0') + '" stroke-width="1.2"/>';
+          ' fill-rule="evenodd" stroke="' + C.paper + '" stroke-width="1.2"/>';
       }
       a0 = a1;
     }

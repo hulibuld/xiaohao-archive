@@ -1,4 +1,8 @@
 /* 销号 · 浙江省地质灾害隐患点核销档案 */
+import './clock.js';
+import './charts.js';
+import { DATA_VER } from './assets-ver.js';
+
 (() => {
   'use strict';
 
@@ -263,6 +267,9 @@
   /* ---------- 拍照：把渲染图 + 标题 + 来源合成一张可以直接打印的图 ---------- */
   function composeShot(dataUrl, opt) {
     return new Promise((res) => {
+      let settled = false;
+      const done = (v) => { if (!settled) { settled = true; clearTimeout(timer); res(v); } };
+      const timer = setTimeout(() => done(null), 8000);
       const im = new Image();
       im.onload = () => {
         const W = im.width, H = im.height;
@@ -285,9 +292,9 @@
         g.fillStyle = '#818894';
         g.font = Math.round(W * 0.0155) + 'px "Songti SC","Source Han Serif SC",serif';
         g.fillText(opt.foot, pad, H + headH + Math.round(footH * 0.58));
-        res(cv.toDataURL('image/png'));
+        done(cv.toDataURL('image/png'));
       };
-      im.onerror = () => res(null);
+      im.onerror = () => done(null);
       im.src = dataUrl;
     });
   }
@@ -509,12 +516,14 @@
     $('#viewCounty').hidden = name !== 'county';
     document.body.classList.toggle('in-county', name === 'county');
     $$('.nav a[data-view]').forEach((a) => a.classList.toggle('on', a.dataset.view === name));
-    // 统计页也能被直接链接：#stats 与 ?c= / ?r= 一样进地址栏，评委复看不用点
     try {
       if (name === 'stats') history.replaceState(null, '', '#stats');
       else if (location.hash === '#stats') history.replaceState(null, '', location.pathname + location.search);
     } catch (_) {}
-    if (name === 'stats') renderProvinceCharts();
+    if (name === 'stats') {
+      if (STATS) renderProvinceCharts();
+      else if (auxReady) auxReady.then(() => { if (!$('#viewStats').hidden) renderProvinceCharts(); });
+    }
   }
 
   /* ---------- 县页数据渲染（年份变化时只刷数据，不动相机） ---------- */
@@ -641,20 +650,20 @@
 
     $('#cName').textContent = m.name;
     renderCountyData(m);
-    loadWeather(ad);
+    if (CENTROIDS) loadWeather(ad);
+    else if (auxReady) auxReady.then(() => { if (activeAd === ad) { renderCountyData(countyMeta(ad)); loadWeather(ad); } });
 
     window.scrollTo(0, 0);
 
     const T = await ensureCountyTerrain();
     if (T) {
       T.soloCounty(ad);
-      // 县页着色必须和省图用同一套色阶、同一个分母，否则同一个县在两张图上颜色不一致
       T.paintOne(ad, colorForAd(ad));
       await T.setLayer(LAYER);
     }
     updateCountyLegend();
     onView(T ? T.view : null);
-    window.__TC = T;
+    if (import.meta.env && import.meta.env.DEV) window.__TC = T;
   }
 
   function backToProvince() {
@@ -761,6 +770,8 @@
       (r.town && r.town.includes(q)) ||
       (r.county && r.county.includes(q)) ||
       (r.code && r.code.includes(q)));
+    const ads = new Set(hit.map((r) => r.adcode));
+    if (ads.size === 1 && hit.length) { showCountyView([...ads][0]); return; }
     const cnt = new Map();
     hit.forEach((r) => cnt.set(r.adcode, (cnt.get(r.adcode) || 0) + 1));
     const agg = [...cnt.entries()].sort((a, b) => b[1] - a[1])
@@ -776,8 +787,6 @@
     $('#rlist').innerHTML = hit.length
       ? hit.slice(0, 200).map(rowHtml).join('')
       : '<li style="cursor:default"><span class="rn">没有找到。</span><span class="rm">这只说明公开公告里没有这个名字，不代表这里没有隐患点。</span></li>';
-    const ads = new Set(hit.map((r) => r.adcode));
-    if (ads.size === 1 && hit.length) { showCountyView([...ads][0]); return; }
     if (hit.length) $('#results').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -1084,9 +1093,6 @@
       e.preventDefault();
       chooseAC(+it.dataset.i);
     });
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.searchwrap')) closeAC();
-    });
 
     $('#clearBtn').addEventListener('click', () => {
       $('#q').value = ''; $('#results').hidden = true;
@@ -1142,44 +1148,38 @@
     };
     $('#shotC').addEventListener('click', () => shot(TC, cMeta()));
 
+    // 合并全局点击分发，避免单次点击触发多次 closest 扫描
     document.addEventListener('click', (e) => {
-      const g = e.target.closest('[data-goto]');
+      const t = e.target;
+      if (!t.closest('.searchwrap')) closeAC();
+      if (t.id === 'drawerMask' || t.id === 'dclose') { closeDrawer(); return; }
+      const g = t.closest('[data-goto]');
       if (g) { showCountyView(g.dataset.goto); return; }
-      const cch = e.target.closest('[data-county]');
+      const cch = t.closest('[data-county]');
       if (cch) { showCountyView(cch.dataset.county); return; }
-      const li = e.target.closest('[data-id]');
+      const li = t.closest('[data-id]');
       if (li) { e.preventDefault(); li.focus(); openRec(li.dataset.id); return; }
-      if (e.target.id === 'drawerMask' || e.target.id === 'dclose') closeDrawer();
-    });
-
-    // 追溯：图上任何带 data-tr 的柱/格/行 → 原始记录列表；列表行 → 单条抽屉
-    document.addEventListener('click', (e) => {
-      const tr = e.target.closest('[data-tr]');
+      const tr = t.closest('[data-tr]');
       if (tr) {
         const i = tr.dataset.tr.indexOf(':');
         const { title, rs } = traceRows(tr.dataset.tr.slice(0, i), tr.dataset.tr.slice(i + 1));
         openTrace(title, rs);
         return;
       }
-      const row = e.target.closest('.tr-row');
-      if (row) openRec(row.dataset.rid);
-    });
-
-    document.addEventListener('click', (e) => {
-      const cal = e.target.closest('[data-cal]');
+      const row = t.closest('.tr-row');
+      if (row) { openRec(row.dataset.rid); return; }
+      const cal = t.closest('[data-cal]');
       if (cal) {
         CALIBER = cal.dataset.cal; drawLegend(); repaint();
         if (activeAd && TC) { TC.paintOne(activeAd, colorForAd(activeAd)); updateCountyLegend(); }
         return;
       }
-      const tm = e.target.closest('[data-topmetric]');
-      if (tm) { TOP_METRIC = tm.dataset.topmetric; renderProvinceCharts(); return; }
+      const tm = t.closest('[data-topmetric]');
+      if (tm) { TOP_METRIC = tm.dataset.topmetric; renderProvinceCharts(); }
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !$('#drawer').hidden) closeDrawer();
-    });
-    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !$('#drawer').hidden) { closeDrawer(); return; }
       if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
       const li = e.target.closest ? e.target.closest('li[data-id]') : null;
       if (!li) return;
@@ -1187,28 +1187,30 @@
     });
   }
 
-  /* ---------- 悬停小窗：县名 / 隶属市 / 核销条数 ---------- */
+  /* ---------- 悬停小窗：预建 O(1) 索引 + HTML 缓存 ---------- */
   const CITY_OF = { 3301: '杭州', 3302: '宁波', 3303: '温州', 3304: '嘉兴', 3305: '湖州', 3306: '绍兴', 3307: '金华', 3308: '衢州', 3309: '舟山', 3310: '台州', 3311: '丽水' };
+  const TIP_STATS = new Map();
   let tipEl = null;
+  let tipLastKey = '';
   function tip(ad, x, y) {
     if (!ad) { if (tipEl) tipEl.hidden = true; return; }
     const c = byAd.get(ad);
     if (!c || !DATA) return;
-    const rr = DATA.recs.filter((r) => r.adcode === ad);
-    const ny = rr.filter((r) => kindOf(r) === '已核销').length;
-    const na = new Set(rr.filter((r) => kindOf(r) === '已核销').map((r) => r.src)).size;
-    const nh = rr.filter((r) => kindOf(r) === '待核销' && pclassOf(r) === 'hazard').length;
-    const ne = rr.filter((r) => kindOf(r) === '待核销' && pclassOf(r) === 'event').length;
     if (!tipEl) { tipEl = document.createElement('div'); tipEl.id = 'tip'; document.body.appendChild(tipEl); }
-    const city = CITY_OF[String(ad).slice(0, 4)] || '';
     const arcs = ARC_BY_AD.get(String(ad)) || [];
-    let arcHtml = '';
-    if (arcs.length) {
-      const show = arcs.slice(0, 2).map((a) => a.no + ' ' + a.name + (a.stat ? ' · ' + a.stat : '')).join('；');
-      arcHtml = '<span class="tip-arc">深档案 ' + show + (arcs.length > 2 ? ' 等 ' + arcs.length + ' 条' : '') + '</span>';
+    const cacheKey = ad + ':' + arcs.length;
+    if (cacheKey !== tipLastKey) {
+      tipLastKey = cacheKey;
+      const s = TIP_STATS.get(ad) || { ny: 0, na: 0, nh: 0, ne: 0 };
+      const city = CITY_OF[String(ad).slice(0, 4)] || '';
+      let arcHtml = '';
+      if (arcs.length) {
+        const show = arcs.slice(0, 2).map((a) => a.no + ' ' + a.name + (a.stat ? ' · ' + a.stat : '')).join('；');
+        arcHtml = '<span class="tip-arc">深档案 ' + show + (arcs.length > 2 ? ' 等 ' + arcs.length + ' 条' : '') + '</span>';
+      }
+      tipEl.innerHTML = '<b>' + esc(c.name) + '</b><span>隶 ' + city + ' 市</span><em>' +
+        (s.ny || s.nh || s.ne ? '核销 ' + s.ny + ' 行·' + s.na + ' 份' + (s.nh ? ' · 隐患公告 ' + s.nh : '') + (s.ne ? ' · 事件记录 ' + s.ne : '') : '无公开记录') + '</em>' + arcHtml;
     }
-    tipEl.innerHTML = '<b>' + esc(c.name) + '</b><span>隶 ' + city + ' 市</span><em>' +
-      (ny || nh || ne ? '核销 ' + ny + ' 行·' + na + ' 份' + (nh ? ' · 隐患公告 ' + nh : '') + (ne ? ' · 事件记录 ' + ne : '') : '无公开记录') + '</em>' + arcHtml;
     tipEl.hidden = false;
     const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
     const L = Math.max(8, Math.min(window.innerWidth - w - 8, x + 12));
@@ -1297,42 +1299,48 @@
     showDrawer();
   }
 
-  /* ---------- 双层加载·第二层：首绘后静默预热，非阻塞 ---------- */
+  /* ---------- 非首屏辅助数据后台并行加载（不阻塞首屏 WebGL 与检索） ---------- */
+  let auxReady = null;
   function startBackground() {
     const dot = $('#bgSync');
-    // 移动 / 省流 / 2g：首屏只保计数层必需资源，植被与土地利用一律按需——
-    // 进入植被图层或播放时由 setLayer 预载，切到土地利用层时 terrain3d 自行加载，缓存键与消费方一致。
-    const conn = navigator.connection || {};
-    const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    const lite = !!conn.saveData || /(^|-)2g/.test(conn.effectiveType || '') || coarse;
-    const jobs = [['archives', () => fetch('data/archives.json?v=7').then((r) => r.json()).then((d) => {
-      buildArcByAd(d); if (activeAd) renderCountyData(countyMeta(activeAd)); return d;
-    })]];
-    // mid 档只在切到县级视图 / 缩放时由 terrain3d 按需请求，首屏不预载。
+    const tasks = [
+      fetch('data/archives.json?v=' + DATA_VER.archives).then((r) => r.json()).then((d) => {
+        buildArcByAd(d);
+        tipLastKey = '';
+        if (activeAd) renderCountyData(countyMeta(activeAd));
+      }).catch(() => {}),
+      fetch('data/stats.json').then((r) => r.json()).then((d) => {
+        STATS = d;
+        if (!$('#viewStats').hidden) renderProvinceCharts();
+      }).catch(() => {}),
+      fetch('data/layer-ndvi-years.json?v=' + DATA_VER.ndvi).then((r) => r.json()).then((d) => {
+        NDVI_DATES = d || {};
+        if (LAYER === 'ndvi') { drawLegend(); updateCountyLegend(); }
+      }).catch(() => {}),
+      fetch('data/pop.json').then((r) => r.json()).then((d) => {
+        POP = d;
+        if (activeAd) renderCountyData(countyMeta(activeAd));
+      }).catch(() => {}),
+      fetch('data/county-centroids.json').then((r) => r.json()).then((d) => {
+        CENTROIDS = d;
+        if (activeAd) loadWeather(activeAd);
+      }).catch(() => {}),
+    ];
     let done = 0;
-    const tick = () => { if (dot) dot.textContent = '后台同步 ' + done + '/' + jobs.length; };
-    const finish = () => {
-      done++; tick();
-      if (done === jobs.length && dot) { dot.classList.add('off'); setTimeout(() => dot.remove(), 800); }
-    };
+    const tick = () => { if (dot) dot.textContent = '同步中 ' + done + '/' + tasks.length; };
     tick();
-    // 深档案索引立即加载：县页 / 抽屉 / 悬浮窗的深档案入口依赖它，不能等 idle（WebGL 繁忙时 idle 会被饿死）
-    jobs[0][1]().catch(() => {}).then(finish);
-    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
-    idle(() => {
-      for (const [, f] of jobs.slice(1)) f().catch(() => {}).then(finish);
-    });
+    auxReady = Promise.all(tasks.map((p) => p.finally(() => {
+      done++; tick();
+      if (done === tasks.length && dot) { dot.classList.add('off'); setTimeout(() => dot.remove(), 600); }
+    })));
   }
 
-  /* ---------- WebGL 预检 / 降级 / 重试 ---------- */
-  // 不再用临时 canvas 预检：loseContext 会触发上下文丢失事件，GPU 吃紧时反而挤掉真实地形上下文。
-  // 真实创建失败由 createTerrainWithRetry + glFail 兜底。
+  /* ---------- WebGL 创建 / 降级 / 重试 ---------- */
   async function createTerrainWithRetry(host, opts) {
-    const { createTerrain } = await import('./terrain3d.js?v=61');
+    const { createTerrain } = await import('./terrain3d.js');
     try {
       return await createTerrain(host, opts);
     } catch (e) {
-      // GPU 进程刚崩溃时立即重建必失败，等一拍再试一次
       await new Promise((r) => setTimeout(r, 700));
       return createTerrain(host, opts);
     }
@@ -1352,10 +1360,9 @@
     el.classList.remove('done');
     el.innerHTML = '<div class="glfail"><b>当前环境无法启动三维地形</b>' +
       '<span>浏览器未提供 WebGL，或显卡上下文已耗尽（多开标签、睡眠唤醒后偶发）。' +
-      '记录、统计与深档案不受影响；' + (key === 'p' ? '地图区改为静态示意图（核销记录着色，截至 2026 年）。' : '县页列表与图表照常可用。') + '</span>' +
+      '记录、统计与深档案不受影响；' + (key === 'p' ? '地图区保留静态示意图（核销记录着色，截至 2026 年）。' : '县页列表与图表照常可用。') + '</span>' +
       '<button class="ghost" type="button">重试</button></div>';
     el.querySelector('button').addEventListener('click', () => {
-      if (st) st.classList.remove('glflat');
       el.textContent = key === 'p' ? '三维地形加载中…' : '本县地形加载中…';
       if (key === 'p') { initProvinceTerrain(); return; }
       ensureCountyTerrain().then((T) => {
@@ -1364,25 +1371,27 @@
           T.paintOne(activeAd, colorForAd(activeAd));
           T.setLayer(LAYER);
           updateCountyLegend();
-          window.__TC = T;
+          if (import.meta.env && import.meta.env.DEV) window.__TC = T;
         }
       });
     });
   }
   async function initProvinceTerrain() {
     const l = $('#stageLoading');
+    const st = $('#stage');
     syncStageTools();
     try {
-      TP = await createTerrainWithRetry($('#stage'), {
+      TP = await createTerrainWithRetry(st, {
         onPick(ad) { showCountyView(ad); },
         onView(v) { onView(v); },
-        onHover(ad, x, y) { tip(ad, x, y); }
+        onHover(ad, x, y) { tip(ad, x, y); },
       });
       await TP.setLayer(LAYER);
-      repaint();
+      if (DATA) repaint();
       onView(TP.view);
+      if (st) st.classList.remove('glflat');
       if (l) { l.classList.add('done'); setTimeout(() => l.remove(), 450); }
-      window.__T = TP;
+      if (import.meta.env && import.meta.env.DEV) window.__T = TP;
       syncStageTools();
     } catch (err) {
       console.error(err);
@@ -1392,51 +1401,51 @@
     }
   }
 
-  /* ---------- 启动 ---------- */
+  /* ---------- 启动：WebGL 引擎与首屏必需 JSON 并行 ---------- */
   async function boot() {
+    // 不再等 JSON 返回才启动 WebGL 与 Three.js 模块加载
+    initProvinceTerrain();
     try {
-      // 双层加载·第一层：六个 JSON 并行取，首屏只等最慢的一个
-      const [recs, idx, stats, ndates, pop, centroids] = await Promise.all([
-        fetch('data/recs.json?v=4').then((r) => r.json()),
+      const [recs, idx] = await Promise.all([
+        fetch('data/recs.json?v=' + DATA_VER.recs).then((r) => r.json()),
         fetch('data/county-index.json').then((r) => r.json()).catch(() => []),
-        fetch('data/stats.json').then((r) => r.json()).catch(() => null),
-        fetch('data/layer-ndvi-years.json?v=8').then((r) => r.json()).catch(() => ({})),
-        fetch('data/pop.json').then((r) => r.json()).catch(() => null),
-        fetch('data/county-centroids.json').then((r) => r.json()).catch(() => null),
       ]);
       DATA = recs;
-      STATS = stats;
-      NDVI_DATES = ndates;
-      POP = pop;
-      CENTROIDS = centroids;
       DATA.counties.forEach((c) => byAd.set(c.adcode, c));
       idx.forEach(([adcode, name]) => { if (!byAd.has(adcode)) byAd.set(adcode, { adcode, name }); });
 
       const cnt = new Map();
-      DATA.recs.forEach((r) => cnt.set(r.adcode, (cnt.get(r.adcode) || 0) + 1));
-      ORDER = [...cnt.entries()].sort((a, b) => b[1] - a[1]).map(([ad]) => ({ ad, name: nameOfAd(ad) }));
       const cntY = new Map(), cntH = new Map(), cntE = new Map(), annSet = new Map();
       DATA.recs.forEach((r) => {
         const ad = r.adcode;
+        cnt.set(ad, (cnt.get(ad) || 0) + 1);
         if (kindOf(r) === '已核销') {
           cntY.set(ad, (cntY.get(ad) || 0) + 1);
           let st = annSet.get(ad); if (!st) { st = new Set(); annSet.set(ad, st); } st.add(r.src);
         } else if (pclassOf(r) === 'hazard') cntH.set(ad, (cntH.get(ad) || 0) + 1);
         else cntE.set(ad, (cntE.get(ad) || 0) + 1);
       });
+      ORDER = [...cnt.entries()].sort((a, b) => b[1] - a[1]).map(([ad]) => ({ ad, name: nameOfAd(ad) }));
       MAXN = Math.max(1, ...cntY.values());
       MAXA = Math.max(1, ...[...annSet.values()].map((x) => x.size));
       MAXH = Math.max(1, ...cntH.values());
       MAXE = Math.max(1, ...cntE.values());
+      for (const ad of byAd.keys()) {
+        TIP_STATS.set(ad, {
+          ny: cntY.get(ad) || 0,
+          na: annSet.has(ad) ? annSet.get(ad).size : 0,
+          nh: cntH.get(ad) || 0,
+          ne: cntE.get(ad) || 0,
+        });
+      }
 
       renderStats();
       buildPool();
       drawLegend();
       bind();
       applyYear();
-      // 地形独立初始化：WebGL 失败只降级地图，不连累数据、深链与后台同步
-      initProvinceTerrain();
       startBackground();
+
       const st = $('#stage');
       st.addEventListener('pointerdown', () => tip(null));
       st.addEventListener('wheel', () => tip(null), { passive: true });

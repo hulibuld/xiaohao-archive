@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>来源与判断 · 销号</title>
-<link rel="stylesheet" href="styles.css?v=61">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <h1 class="sr-only">销号 · 浙江省地质灾害隐患点核销档案</h1>
@@ -15,8 +15,8 @@
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="index.html">
-      <span class="seal" aria-hidden="true"><img src="brand-globe.png?v=1" alt=""></span>
-      <span class="brand-t"><img class="brand-ink" src="brand-ink.png?v=1" alt="销号"><em>浙江省地质灾害隐患点核销档案</em></span>
+      <span class="seal" aria-hidden="true"><img src="./brand-globe.png" alt=""></span>
+      <span class="brand-t"><img class="brand-ink" src="./brand-ink.png" alt="销号"><em>浙江省地质灾害隐患点核销档案</em></span>
     </a>
 
     <form class="searchwrap" action="index.html" method="get">
@@ -130,27 +130,6 @@
   </div>
 </footer>
 
-<script src="clock.js?v=1"></script>
-<script src="scrollnav.js?v=2"></script>
-<script>
-ScrollNav.build([
-  { id: 's1', label: '一 · 数据来源' },
-  { id: 's2', label: '二 · 本站的判断与口径' },
-  { id: 's3', label: '三 · 附件论文' },
-  { id: 's4', label: '四 · 条例办法指南' },
-  { id: 's5', label: '五 · 编号规则' }
-]);
-fetch('data/recs.json?v=4').then(function(r){return r.json()}).then(function(d){
-  var m = d.meta;
-  var doneSrc={}, pendSrc={};
-  d.recs.forEach(function(r){ if(r.kind==='已核销') doneSrc[r.src]=1; else pendSrc[r.src]=1; });
-  document.getElementById('srcDone').textContent = Object.keys(doneSrc).length;
-  document.getElementById('srcPending').textContent = Object.keys(pendSrc).length;
-  document.getElementById('taggedPct').textContent = Math.round(m.tagged / m.records * 100) + '%';
-  document.getElementById('covN').textContent = m.counties;
-  document.getElementById('inferN').textContent = m.inferred || 0;
-  document.getElementById('blankN').textContent = m.blank || 0;
-}).catch(function(){});
-</script>
+<script type="module" src="./sources.js"></script>
 </body>
 </html>
